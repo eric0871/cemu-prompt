@@ -6,7 +6,7 @@ Every Day piece and most Night items end with a short commentary in a `take` box
 
 - **One thing, one breath.** Usually 2–4 sentences. Pick one move: carry the idea into another field, add a counterexample, add the missing number, link to an earlier issue, or disagree.
 - **Disagreement is allowed.** Don't agree with the author by default.
-- **At least one take per issue** gives the reader a line they could carry into a conversation: a transferable insight, or a sharp rebuttal of a common claim. The best one in the original magazine's history took a physics piece about emergence and turned it into an argument against "it just predicts the next word, so it can't be intelligent". The argument itself was the line.
+- **At least one take per issue** gives the reader a line they could carry into a conversation: a transferable insight, or a sharp rebuttal of a common claim. For example, a take on a piece about how ant colonies divide work without a boss can turn it into an argument against "nothing gets done without a manager". The argument itself is the line.
 
 ## How to write it
 

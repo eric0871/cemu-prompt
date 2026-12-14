@@ -115,6 +115,10 @@ function page(status, msg) {
 
 const slow = () => new Promise((r) => setTimeout(r, 600)); // slows down guessing
 
+// Same-site path to return to after login. Collapses leading slashes so "//evil.example/"
+// can't turn the redirect into an off-site one (a phishing page asking for the password again).
+const back = (url) => "/" + url.pathname.replace(/^\/+/, "") + url.search;
+
 export default async function middleware(req) {
   const url = new URL(req.url);
   if (OPEN.has(url.pathname) && (req.method === "GET" || req.method === "HEAD")) return next();
@@ -126,7 +130,7 @@ export default async function middleware(req) {
   if (url.searchParams.has("key")) {                      // one-time login link
     const ok = same(url.searchParams.get("key").trim(), pw);
     url.searchParams.delete("key");
-    if (ok) return redirect(url.pathname + url.search, 302, tok);
+    if (ok) return redirect(back(url), 302, tok);
     await slow();
     return page(401, "Wrong password.");
   }
@@ -135,7 +139,7 @@ export default async function middleware(req) {
   if (req.method === "POST" && ctype.startsWith("application/x-www-form-urlencoded") && !url.pathname.startsWith("/api/")) {
     let given = "";
     try { given = String((await req.formData()).get("key") ?? "").trim(); } catch {}
-    if (same(given, pw)) return redirect(url.pathname + url.search, 303, tok);
+    if (same(given, pw)) return redirect(back(url), 303, tok);
     await slow();
     return page(401, "Wrong password.");
   }

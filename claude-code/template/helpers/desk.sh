@@ -12,6 +12,10 @@
 # Output: the last line is JSON {ok, desk, session_id, cost_usd, result}. On ok=false the
 #         managing editor dispatches that editor as a Sonnet subagent instead.
 set -uo pipefail
+# Desk editors read untrusted web pages and may run curl and python3, so they never inherit
+# deploy credentials: a prompt injection in an article could send them anywhere. Desks only
+# need fetch/search keys. List any other secret they must not see in DESK_STRIP_VARS.
+for v in SITE_PASSWORD VERCEL_TOKEN ${DESK_STRIP_VARS:-}; do unset "$v"; done
 DESK="$1"; D="$2"; PROMPT_FILE="$3"; MODE="${4:-new}"
 ROOT="${CONTENT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
 WORK="${TMPDIR:-/tmp}/desks/$D-$DESK"; mkdir -p "$WORK"

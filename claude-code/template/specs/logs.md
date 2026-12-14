@@ -12,7 +12,7 @@ Keep only what deduplication and counting need. Summaries, word counts, fetch pa
 | 2026-12-05 | 41 Feature | Outlet | Jane Doe | The Original Title | https://… | No | |
 | 2026-12-05 | 41 Story | Outlet | John Roe | Another Title | https://… | No | fiction (SF) |
 | 2026-12-05 | 41 Human | Outlet | A. Writer | Title | https://… | No | first-person essay |
-| 2026-12-05 | 41 Craft | Outlet | B. Writer | Title | https://… | Yes | domain: perfumery |
+| 2026-12-05 | 41 Craft | Outlet | B. Writer | Title | https://… | Yes | domain: bookbinding |
 ```
 
 Tags are the only extra: Story `fiction` / `fiction (genre)` / `true story`; Human `first-person essay` / `framework` / `research`; Craft `domain: <one word>`; a second URL as `see also <URL>`.

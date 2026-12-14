@@ -62,7 +62,7 @@ Date `<D>` = `TZ=<TIMEZONE> date +%F`. Working folder `issues/desk/<D>/`.
 - Night: event keys from the last 7 days; subreddits used twice in 7 days; podcasts this week; games this week
 - Day: this week's Story count by kind (fiction / true); Craft domains used in the last 14 days; Human first-person essay count
 - On This Day events and Feature topics from the last 14 days (to avoid collisions)
-- **What the reader is busy with**, if you know it: 3–6 short, de-personalized phrases ("interested in Southeast Asia", "building a recommendation model"). For tie-breaks only; never written into copy; no private details even here.
+- **What the reader is busy with**, if you know it: 3–6 short, de-personalized phrases ("learning to bake bread", "building a recommendation model"). For tie-breaks only; never written into copy; no private details even here.
 
 **Desk editors start clean.** Launch them with `helpers/desk.sh <desk> <D> <prompt-file> new|resume` in the background (up to 4 at a time). It starts a headless `claude -p` process on Sonnet with only this repo's settings, so editors don't carry your global instructions. The last line it prints is JSON; `ok:false` → dispatch that editor as a Sonnet subagent with the same prompt and note it in the production notes.
 
