@@ -58,7 +58,7 @@ If any issue might ever mention you, lock the whole site. A gate at the edge is 
 - Not logged in: pages get a minimal password form with status 401; files and API routes get a plain 401.
 - **Password not configured → lock everything (503).** Never fail open.
 - Keep `<meta name="robots" content="noindex, nofollow">` on every page. **Don't** add a `robots.txt` that blocks crawlers: a blocked crawler never sees the `noindex`.
-- Don't open holes for convenience. The original once left its "likes" endpoint public for an unattended script; it leaked which pieces the reader liked on which days, so it went back behind the gate.
+- Don't open holes for convenience. An unattended script that needs reader data should send the password header, not get a public endpoint: an open "likes" endpoint tells anyone which pieces the reader liked on which days.
 
 A working Vercel Routing Middleware (`middleware.js` at the project root; `vercel build` bundles it in front of every request):
 
